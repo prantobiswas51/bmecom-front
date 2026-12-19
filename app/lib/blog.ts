@@ -12,7 +12,12 @@ export type BlogCard = {
 
 export type BlogPage = { items: BlogCard[]; page: number; totalPages: number };
 
-export type BlogPostDetail = BlogCard & { content: string; updatedAt: string };
+export type BlogDownload = { name: string; url: string; size: number };
+
+export type BlogPostDetail = BlogCard & { content: string; updatedAt: string; downloads: BlogDownload[] };
+
+export const fileSize = (bytes: number) =>
+  bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 /** One page of published posts; null when the API can't be reached. */
 export async function fetchBlogPosts(page = 1, q?: string): Promise<BlogPage | null> {

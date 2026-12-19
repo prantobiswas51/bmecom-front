@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { blogDate, fetchBlogPost } from "../../lib/blog";
+import { blogDate, fetchBlogPost, fileSize } from "../../lib/blog";
 import { fetchProducts, imageUrl } from "../../lib/catalog";
 import { SideProduct } from "../_components/SideProduct";
 
@@ -67,6 +67,28 @@ async function Post({ params }: { params: Params }) {
 
       {/* The backend strips the HTML down to a safe set of tags when the post is saved. */}
       <div className="blog-content mt-8 leading-relaxed text-ink" dangerouslySetInnerHTML={{ __html: post.content }} />
+
+      {post.downloads?.length > 0 && (
+        <section aria-labelledby="downloads" className="mt-10 rounded-[var(--radius-card)] border border-line bg-white p-5">
+          <h2 id="downloads" className="text-sm font-extrabold uppercase tracking-[0.08em] text-brand">
+            Downloads
+          </h2>
+          <ul className="mt-3 divide-y divide-line">
+            {post.downloads.map((f) => (
+              <li key={f.url} className="flex items-center justify-between gap-3 py-2.5">
+                <span className="min-w-0 truncate text-sm font-semibold text-ink">{f.name}</span>
+                <a
+                  href={imageUrl(f.url)}
+                  download={f.name}
+                  className="shrink-0 rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white hover:bg-brand/90"
+                >
+                  Download · {fileSize(f.size)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <p className="mt-12">
         <Link href="/blog" className="text-sm font-semibold text-brand hover:underline">
