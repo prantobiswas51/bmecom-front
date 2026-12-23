@@ -48,6 +48,8 @@ export type CatalogQuery = {
   category?: string;
   brand?: string;
   maxPrice?: string;
+  /** "1" leaves out sold-out products. */
+  hideStockOut?: string;
   sort?: string;
   page?: string;
 };

@@ -115,6 +115,7 @@ async function Shop({ searchParams }: { searchParams: SearchParams }) {
     category: first(sp.category),
     brand: first(sp.brand),
     maxPrice: Number.isInteger(Number(first(sp.maxPrice))) && Number(first(sp.maxPrice)) > 0 ? first(sp.maxPrice) : undefined,
+    hideStockOut: first(sp.hideStockOut) === "1" ? "1" : undefined,
     sort: SORTS.some((s) => s.value === sortParam) ? sortParam : undefined,
     page: Number.isInteger(pageNumber) && pageNumber > 1 ? String(pageNumber) : undefined,
   };
@@ -127,7 +128,7 @@ async function Shop({ searchParams }: { searchParams: SearchParams }) {
     query.q && !query.page ? fetchBlogPosts(1, query.q) : null,
   ]);
   const defaults = toDefaults(addresses[0], user?.name); // pre-fills the quick order form
-  const filtered = !!(query.q || query.category || query.brand || query.maxPrice);
+  const filtered = !!(query.q || query.category || query.brand || query.maxPrice || query.hideStockOut);
   const sort = query.sort ?? "newest";
   const listName = query.q ? "Search results" : query.category ? `Category: ${query.category}` : query.brand ? `Brand: ${query.brand}` : "Shop";
 
@@ -157,7 +158,7 @@ async function Shop({ searchParams }: { searchParams: SearchParams }) {
               active: sort === s.value,
             }))}
           />
-          <FilterButton activeCount={listOf(query.category).length + listOf(query.brand).length + (query.maxPrice ? 1 : 0)} />
+          <FilterButton activeCount={listOf(query.category).length + listOf(query.brand).length + (query.maxPrice ? 1 : 0) + (query.hideStockOut ? 1 : 0)} />
         </div>
       </div>
 
@@ -167,6 +168,7 @@ async function Shop({ searchParams }: { searchParams: SearchParams }) {
             {query.category && <input type="hidden" name="category" value={query.category} />}
             {query.brand && <input type="hidden" name="brand" value={query.brand} />}
             {query.maxPrice && <input type="hidden" name="maxPrice" value={query.maxPrice} />}
+            {query.hideStockOut && <input type="hidden" name="hideStockOut" value={query.hideStockOut} />}
             {query.sort && <input type="hidden" name="sort" value={query.sort} />}
             <input
               name="q"
@@ -178,6 +180,11 @@ async function Shop({ searchParams }: { searchParams: SearchParams }) {
               Go
             </Button>
           </form>
+          <Row
+            href={shopHref(query, { hideStockOut: query.hideStockOut ? undefined : "1" })}
+            on={!!query.hideStockOut}
+            label="Hide Stock Out"
+          />
           {filters && (
             <>
               <FilterList
