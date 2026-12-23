@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { AuthCard, linkClass } from "../_components/AuthCard";
 import { SignupForm } from "../_components/forms";
+import { GoogleButton } from "../_components/GoogleButton";
 
 export const metadata: Metadata = { title: "Create account | BongoMaker Store" };
 
@@ -18,6 +20,9 @@ export default function SignupPage() {
       }
     >
       <SignupForm />
+      <Suspense fallback={null}>
+        <GoogleButton />
+      </Suspense>
     </AuthCard>
   );
 }
