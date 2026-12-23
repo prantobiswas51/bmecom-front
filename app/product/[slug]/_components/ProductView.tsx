@@ -150,13 +150,13 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
           </Link>
         )}
         <h1 className="mt-1 text-[1.5rem] font-bold leading-tight text-brand sm:text-[2rem]">{p.name}</h1>
-        <div className="mt-2 h-1 w-16 rounded-full bg-accent" />
+        <div className="mt-2 trace" />
         {/* The rating and the Upcoming badge share a row, with a gap between them (they wrap on very narrow screens). */}
         {(rating || p.upcoming) && (
           <div className="flex flex-wrap items-center gap-x-4">
             {rating}
             {p.upcoming && (
-              <span className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              <span className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">
                 Upcoming
               </span>
             )}
@@ -169,7 +169,7 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
               <s className="ml-3 text-xl font-semibold text-faint">
                 <Price value={compareAt} />
               </s>
-              <span className="ml-3 rounded-full bg-accent px-2.5 py-1 align-middle text-xs font-bold uppercase tracking-wide text-white">
+              <span className="ml-3 rounded-full bg-accent px-2.5 py-1 align-middle text-xs font-bold uppercase tracking-wide text-brand">
                 {Math.round(((compareAt - price) / compareAt) * 100)}% off
               </span>
             </>
@@ -302,7 +302,7 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
             <>
               <dt className="text-faint">Weight</dt>
               {/* Weights are entered in grams in the admin; heavy ones read better in kg. */}
-              <dd className="text-ink">{p.weight >= 1000 ? `${+(p.weight / 1000).toFixed(2)} kg` : `${p.weight} g`}</dd>
+              <dd className="font-mono text-ink">{p.weight >= 1000 ? `${+(p.weight / 1000).toFixed(2)} kg` : `${p.weight} g`}</dd>
             </>
           )}
         </dl>

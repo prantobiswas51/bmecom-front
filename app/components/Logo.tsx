@@ -1,7 +1,7 @@
-import Image from "next/image";
-
-/** The BongoMaker wordmark. Its purple and green need a light backdrop, so `onDark` sets it on a white pill. */
+/** The BongoMaker lockup: the circuit "b" badge and the wordmark. `onDark` uses the yellow wordmark, for purple backgrounds. */
 export function Logo({ className = "h-9", onDark = false }: { className?: string; onDark?: boolean }) {
-  const img = <Image src="/bongomaker.png" alt="BongoMaker" width={764} height={157} priority className={`w-auto ${className}`} />;
-  return onDark ? <span className="inline-block rounded-xl bg-white px-3 py-2">{img}</span> : img;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- a small local SVG; there is nothing to optimise
+    <img src={onDark ? "/logo-on-dark.svg" : "/logo.svg"} alt="BongoMaker" width={1053} height={200} className={`w-auto ${className}`} />
+  );
 }

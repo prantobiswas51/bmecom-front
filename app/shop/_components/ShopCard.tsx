@@ -37,7 +37,7 @@ export function ShopCard({ p, list = "Shop", index, actions }: { p: CatalogCard;
             <div className="flex h-full items-center justify-center text-sm font-semibold text-faint">No photo</div>
           )}
           {p.upcoming ? (
-            <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-white">
+            <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-brand">
               Upcoming
             </span>
           ) : !p.inStock ? (

@@ -29,7 +29,7 @@ export function Collapsible({ id, title, children }: { id?: string; title: strin
       >
         <span>
           <span className="block text-[1.375rem] font-bold text-brand sm:text-2xl">{title}</span>
-          <span className="mt-1.5 block h-1 w-20 rounded-full bg-accent" />
+          <span className="mt-1.5 block trace" />
         </span>
         <span
           aria-hidden="true"

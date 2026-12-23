@@ -5,7 +5,7 @@ import { tones, type ArtKind, type Tone } from "../data";
  */
 export function Art({ kind, tone, className = "" }: { kind: ArtKind; tone: Tone; className?: string }) {
   const { bg, fg } = tones[tone];
-  const dark = "#0e0f51";
+  const dark = "#2a1458";
   const shapes: Record<ArtKind, React.ReactNode> = {
     // A microcontroller board: chip in the middle, pins down both sides.
     chip: (
@@ -59,7 +59,7 @@ export function Art({ kind, tone, className = "" }: { kind: ArtKind; tone: Tone;
           <rect key={i} x={78 + i * 8} y="94" width="5" height="10" rx="1" fill={dark} />
         ))}
         <path d="M80 62h26M80 72h20M80 82h24" stroke={fg} strokeWidth="4" strokeLinecap="round" opacity=".6" />
-        <path d="M70 22l-8 14h8l-4 12 12-16h-8l4-10z" fill="#f97316" />
+        <path d="M70 22l-8 14h8l-4 12 12-16h-8l4-10z" fill="#ffb51f" />
       </>
     ),
   };

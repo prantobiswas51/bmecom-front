@@ -8,7 +8,7 @@ export default function CartPage() {
     <>
       <div className="mb-6">
         <h1 className="text-[1.375rem] font-bold text-brand sm:text-[2rem] sm:leading-tight">Your cart</h1>
-        <div className="mt-1.5 h-1 w-24 rounded-full bg-accent" />
+        <div className="mt-1.5 trace" />
       </div>
       <CartView />
     </>

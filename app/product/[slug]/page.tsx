@@ -38,7 +38,7 @@ async function Related({ categorySlug, exceptId }: { categorySlug: string; excep
   return (
     <section className="mt-14">
       <h2 className="text-[1.375rem] font-bold text-brand sm:text-2xl">You may also like</h2>
-      <div className="mt-1.5 h-1 w-20 rounded-full bg-accent" />
+      <div className="mt-1.5 trace" />
       <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4">
         {items.map((p, i) => (
           <li key={p.id}>

@@ -11,7 +11,7 @@ export function BlogMatches({ posts, term }: { posts: BlogCard[]; term: string }
       <h2 id="blog-matches" className="text-[1.25rem] font-bold text-brand sm:text-2xl">
         From the blog
       </h2>
-      <div className="mt-1.5 h-1 w-20 rounded-full bg-accent" />
+      <div className="mt-1.5 trace" />
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {posts.map((p) => (
           <li key={p.id}>

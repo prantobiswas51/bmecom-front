@@ -25,7 +25,7 @@ export function Section({
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
           <h2 className="text-[1.375rem] font-bold text-brand sm:text-[2rem] sm:leading-tight">{title}</h2>
-          <div className="mt-1.5 h-1 w-24 rounded-full bg-accent" />
+          <div className="mt-1.5 trace" />
           {subtitle && <p className="mt-3 text-muted">{subtitle}</p>}
         </div>
         {cta && href && (

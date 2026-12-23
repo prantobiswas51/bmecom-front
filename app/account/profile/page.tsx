@@ -19,7 +19,7 @@ async function Profile() {
     <div className="space-y-6">
       <div>
         <h1 className="text-[1.375rem] font-bold text-brand sm:text-[2rem] sm:leading-tight">Profile &amp; security</h1>
-        <div className="mt-1.5 h-1 w-20 rounded-full bg-accent" />
+        <div className="mt-1.5 trace" />
       </div>
 
       <section className={panel}>
@@ -43,7 +43,7 @@ async function Profile() {
       <section className={panel} aria-labelledby="mobile-heading">
         <div className="flex items-center gap-3">
           <h2 id="mobile-heading" className={heading}>Mobile number</h2>
-          <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">Upcoming</span>
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-brand">Upcoming</span>
         </div>
         <div className="mt-4 flex flex-wrap items-end gap-3 opacity-60">
           <div className="min-w-0 flex-1 basis-56">

@@ -4,7 +4,7 @@ import { Icon, type IconName } from "../icons";
 
 const variants = {
   primary: "bg-brand text-white shadow-brand hover:bg-brand-hover",
-  accent: "bg-accent text-white hover:bg-accent-hover",
+  accent: "bg-accent text-brand hover:bg-accent-hover",
   outline: "border border-brand text-brand hover:bg-brand hover:text-white",
 } as const;
 
@@ -45,7 +45,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = [
-    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] transition",
+    "inline-flex items-center justify-center gap-2 rounded-full transition",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",
     variants[variant],

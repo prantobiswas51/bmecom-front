@@ -146,7 +146,7 @@ async function Shop({ searchParams }: { searchParams: SearchParams }) {
           <h1 className="text-[1.375rem] font-bold text-brand sm:text-[2rem] sm:leading-tight">
             {query.q ? `Results for "${query.q}"` : "Shop"}
           </h1>
-          <div className="mt-1.5 h-1 w-24 rounded-full bg-accent" />
+          <div className="mt-1.5 trace" />
         </div>
         {/* Phones: Sort and Filters buttons sit on the title's row. */}
         <div className="flex items-center gap-2">

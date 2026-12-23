@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Outfit } from "next/font/google";
 import { Analytics } from "./components/Analytics";
 import { CurrencyProvider } from "./components/Price";
 import { getSettings } from "./lib/settings";
 import { themeCss } from "./lib/theme";
 import "./globals.css";
+
+const outfit = Outfit({ subsets: ["latin", "latin-ext"], variable: "--font-outfit" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
+
+export const viewport: Viewport = { themeColor: "#2a1458" };
 
 export const metadata: Metadata = {
   title: "BongoMaker",
@@ -19,10 +25,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className="h-full antialiased"
+      className={`${outfit.variable} ${dmMono.variable} h-full antialiased`}
     >
       <head>
-        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {css && <style dangerouslySetInnerHTML={{ __html: css }} />}</head>
       <body className="min-h-full flex flex-col">
         <Analytics />

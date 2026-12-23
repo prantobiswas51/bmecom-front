@@ -2,15 +2,13 @@
 
 export type ArtKind = "chip" | "bulb" | "printer" | "supply";
 
-export type Tone = "sky" | "mint" | "sun" | "lilac" | "rose" | "peach";
+export type Tone = "kapton" | "tin" | "mask";
 
+/** Illustration colours, all from the brand kit: `bg` behind, `fg` for the details. */
 export const tones: Record<Tone, { bg: string; fg: string }> = {
-  sky: { bg: "#dbeafe", fg: "#3b82f6" },
-  mint: { bg: "#d1fae5", fg: "#10b981" },
-  sun: { bg: "#fef3c7", fg: "#f59e0b" },
-  lilac: { bg: "#ede9fe", fg: "#8b5cf6" },
-  rose: { bg: "#ffe4e6", fg: "#f43f5e" },
-  peach: { bg: "#ffedd5", fg: "#f97316" },
+  kapton: { bg: "#ffb51f", fg: "#2a1458" },
+  tin: { bg: "#dedce8", fg: "#2a1458" },
+  mask: { bg: "#44267f", fg: "#ffb51f" },
 };
 
 export const navChips = [
@@ -26,7 +24,7 @@ export const slides = [
     body: "Microcontrollers, DIY electronics, SMPS, lights and more for your next project.",
     cta: "Shop now",
     href: "/shop",
-    tone: "sky" as Tone,
+    tone: "kapton" as Tone,
     kind: "chip" as ArtKind,
   },
   {
@@ -35,7 +33,7 @@ export const slides = [
     body: "See the newest boards, modules, 3D printing parts and custom products.",
     cta: "See new arrivals",
     href: "/shop?sort=newest",
-    tone: "sun" as Tone,
+    tone: "tin" as Tone,
     kind: "printer" as ArtKind,
   },
   {
@@ -44,7 +42,7 @@ export const slides = [
     body: "No account needed. Check out as a guest and pay when it arrives.",
     cta: "Start shopping",
     href: "/shop",
-    tone: "mint" as Tone,
+    tone: "mask" as Tone,
     kind: "bulb" as ArtKind,
   },
 ];

@@ -58,7 +58,7 @@ async function Post({ params }: { params: Params }) {
           {blogDate(post.publishedAt)}
         </time>
       )}
-      <div className="mt-3 h-1 w-20 rounded-full bg-accent" />
+      <div className="mt-3 trace" />
 
       {post.coverImage && (
         // eslint-disable-next-line @next/next/no-img-element -- photos come from the API host, not a fixed domain
@@ -99,7 +99,7 @@ async function Post({ params }: { params: Params }) {
 
     <aside aria-label="Products" className="lg:sticky lg:top-40">
       <h2 className="text-sm font-extrabold uppercase tracking-[0.08em] text-brand">Recent products</h2>
-      <div className="mt-1.5 h-1 w-16 rounded-full bg-accent" />
+      <div className="mt-1.5 trace" />
       <Suspense fallback={<div className="mt-6 h-96" aria-hidden="true" />}>
         <SideProducts />
       </Suspense>

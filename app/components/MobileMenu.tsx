@@ -119,7 +119,7 @@ export function MobileMenu({ name }: { name: string | null }) {
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="rounded-full p-2.5 text-brand hover:bg-soft md:hidden"
+        className="rounded-full p-2.5 text-white hover:bg-white/10 md:hidden"
       >
         <Icon name="menu" />
       </button>

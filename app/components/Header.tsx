@@ -10,7 +10,7 @@ import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
 const accountLinkClass =
-  "flex items-center gap-2 rounded-[var(--radius-btn)] border border-line px-3 py-2 text-sm sm:px-5 font-semibold text-brand hover:border-brand";
+  "flex items-center gap-2 rounded-full border border-white/25 px-3 py-2 text-sm sm:px-5 font-semibold text-white hover:border-accent hover:text-accent";
 
 function LoginLink() {
   return (
@@ -32,7 +32,7 @@ async function AccountLink() {
         <span className="max-w-24 truncate">{label}</span>
       </Link>
       <form action={logoutAction}>
-        <button type="submit" aria-label="Sign out" title="Sign out" className="rounded-full p-2.5 text-brand hover:bg-soft">
+        <button type="submit" aria-label="Sign out" title="Sign out" className="rounded-full p-2.5 text-white hover:bg-white/10">
           <Icon name="logout" />
         </button>
       </form>
@@ -55,7 +55,7 @@ async function CategoryLinks() {
       href={`/shop?category=${encodeURIComponent(c.slug)}`}
       className="flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-brand hover:text-accent-dark"
     >
-      <Icon name={categoryIcon(c.name)} width={16} height={16} className="text-accent" />
+      <Icon name={categoryIcon(c.name)} width={16} height={16} className="text-accent-dark" />
       {c.name}
     </Link>
   ));
@@ -63,10 +63,10 @@ async function CategoryLinks() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-brand shadow-card">
       <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 sm:gap-6 sm:px-6">
         <Link href="/" aria-label="BongoMaker home" className="shrink-0">
-          <Logo className="h-8 sm:h-10" />
+          <Logo onDark className="h-8 sm:h-10" />
         </Link>
 
         <form role="search" action="/shop" className="relative hidden flex-1 md:block">
@@ -74,9 +74,9 @@ export function Header() {
             type="search"
             name="q"
             placeholder="Search products and blog posts..."
-            className="h-11 w-full rounded-full border border-line bg-soft pl-5 pr-14 text-sm outline-none transition focus:border-brand focus:bg-white"
+            className="h-11 w-full rounded-full border border-transparent bg-white pl-5 pr-14 text-sm text-ink outline-none transition focus:border-accent"
           />
-          <button type="submit" aria-label="Search" className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-hover">
+          <button type="submit" aria-label="Search" className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-brand hover:bg-accent-hover">
             <Icon name="search" width={18} height={18} />
           </button>
         </form>
@@ -91,7 +91,7 @@ export function Header() {
           </div>
           <Suspense
             fallback={
-              <span className="p-2.5 text-brand md:hidden" aria-hidden="true">
+              <span className="p-2.5 text-white md:hidden" aria-hidden="true">
                 <Icon name="menu" />
               </span>
             }
@@ -101,11 +101,11 @@ export function Header() {
         </div>
       </div>
 
-      <nav aria-label="Categories" className="border-t border-line/60">
+      <nav aria-label="Categories" className="border-b border-line bg-white">
         <div className="no-scrollbar mx-auto flex max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
           {navChips.map((c) => (
             <Link key={c.label} href={c.href} className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold text-brand hover:border-accent hover:text-accent-dark">
-              <Icon name={c.icon} width={16} height={16} className="text-accent" />
+              <Icon name={c.icon} width={16} height={16} className="text-accent-dark" />
               {c.label}
             </Link>
           ))}

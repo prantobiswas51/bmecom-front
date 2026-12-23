@@ -79,7 +79,7 @@ async function Confirmation({ params, searchParams }: { params: Params; searchPa
       />
 
       <div className="rounded-[var(--radius-card)] border border-accent/30 bg-accent-soft p-6 text-center">
-        <h1 className="text-[1.375rem] font-bold text-accent sm:text-[1.75rem]">Thank you, {order.customerName.split(" ")[0]}!</h1>
+        <h1 className="text-[1.375rem] font-bold text-brand sm:text-[1.75rem]">Thank you, {order.customerName.split(" ")[0]}!</h1>
         <p className="mt-1 text-sm text-ink">Your order has been placed.</p>
         <p className="mt-3 text-sm text-muted">Order number</p>
         <p className="text-xl font-extrabold tracking-wide text-brand">{order.orderNumber}</p>

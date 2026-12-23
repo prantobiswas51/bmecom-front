@@ -104,7 +104,7 @@ export default function BlogPage({ searchParams }: { searchParams: SearchParams 
       <Suspense fallback={<h1 className="text-[1.75rem] font-bold text-brand sm:text-3xl">Blog</h1>}>
         <Heading searchParams={searchParams} />
       </Suspense>
-      <div className="mt-1.5 mb-8 h-1 w-20 rounded-full bg-accent" />
+      <div className="mt-1.5 mb-8 trace" />
       <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
         <Posts searchParams={searchParams} />
       </Suspense>

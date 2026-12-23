@@ -21,7 +21,7 @@ async function Orders({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div>
       <h1 className="text-[1.375rem] font-bold text-brand sm:text-[2rem] sm:leading-tight">My orders</h1>
-      <div className="mt-1.5 h-1 w-20 rounded-full bg-accent" />
+      <div className="mt-1.5 trace" />
 
       <div className="mt-6">
         {!orders ? (
