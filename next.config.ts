@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   // Dev only: serve the Vite admin (bmcom-admin) at /admin on this origin.
   // In production the built admin is static files hosted at /admin.
