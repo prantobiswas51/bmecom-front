@@ -10,6 +10,7 @@ import { getCurrentUser } from "../../lib/session";
 import { CardActions } from "../../shop/_components/CardActions";
 import { ShopCard } from "../../shop/_components/ShopCard";
 import { Collapsible } from "./_components/Collapsible";
+import { CountView } from "./_components/CountView";
 import { ProductView } from "./_components/ProductView";
 import { RatingLink, Reviews } from "./_components/Reviews";
 
@@ -89,6 +90,8 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
           {product.name}
         </span>
       </nav>
+
+      <CountView slug={product.slug} />
 
       {/* Re-mounts per product so one product's variant choice never leaks into the next. */}
       <ProductView key={product.id} product={product} initialVariant={Array.isArray(variant) ? variant[0] : variant}
