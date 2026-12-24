@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Outfit } from "next/font/google";
 import { Analytics } from "./components/Analytics";
+import { Heartbeat } from "./components/Heartbeat";
 import { CurrencyProvider } from "./components/Price";
 import { getSettings } from "./lib/settings";
 import { themeCss } from "./lib/theme";
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {css && <style dangerouslySetInnerHTML={{ __html: css }} />}</head>
       <body className="min-h-full flex flex-col">
         <Analytics />
+        <Heartbeat />
         <CurrencyProvider currency={currency}>{children}</CurrencyProvider>
       </body>
     </html>
