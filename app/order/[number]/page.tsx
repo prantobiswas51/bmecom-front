@@ -75,7 +75,7 @@ async function Confirmation({ params, searchParams }: { params: Params; searchPa
           quantity: i.quantity,
           ...(i.variantLabel && { item_variant: i.variantLabel }),
         }))}
-        extra={{ transaction_id: order.orderNumber, value: order.total, shipping: order.shippingFee, payment_type: "cash_on_delivery" }}
+        extra={{ transaction_id: order.orderNumber, meta_event_id: `purchase_${order.orderNumber}`, value: order.total, shipping: order.shippingFee, payment_type: "cash_on_delivery" }}
       />
 
       <div className="rounded-[var(--radius-card)] border border-accent/30 bg-accent-soft p-6 text-center">

@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { api } from "../lib/api";
 import { getAccessToken } from "../lib/session";
@@ -39,6 +40,23 @@ export type CheckoutState = {
   values?: Record<string, string>;
 };
 
+/** Browser details the backend passes to Meta to match an order to an ad click. */
+async function tracking() {
+  const [jar, head] = await Promise.all([cookies(), headers()]);
+  // The Meta Pixel's own cookies; absent when the Pixel is not running.
+  const meta = (name: string) => {
+    const value = jar.get(name)?.value;
+    return value && /^fb\.[\w.-]{1,500}$/.test(value) ? value : undefined;
+  };
+  return {
+    fbp: meta("_fbp"),
+    fbc: meta("_fbc"),
+    userAgent: head.get("user-agent")?.slice(0, 500),
+    // Without the query string: order and email links carry secrets there.
+    url: head.get("referer")?.split("?")[0].slice(0, 1000),
+  };
+}
+
 const text = (data: FormData, key: string) => String(data.get(key) ?? "").trim();
 
 export async function placeOrderAction(_prev: CheckoutState, data: FormData): Promise<CheckoutState> {
@@ -59,6 +77,7 @@ export async function placeOrderAction(_prev: CheckoutState, data: FormData): Pr
       phone: values.phone,
       address: values.address,
       note: values.note,
+      tracking: await tracking(),
     },
   });
   if (!res.ok) return { error: res.message, values };

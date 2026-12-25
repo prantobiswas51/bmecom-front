@@ -45,7 +45,9 @@ export function trackEcommerce(event: string, currency: string, items: GtmItem[]
   if (off()) return;
   const layer = (window.dataLayer ??= []);
   layer.push({ ecommerce: null });
-  layer.push({ event, ecommerce: { currency, items, ...params } });
+  // The Meta event id sits beside `ecommerce`, where a GTM variable reads it as plain `meta_event_id`.
+  const { meta_event_id, ...rest } = params;
+  layer.push({ event, meta_event_id, ecommerce: { currency, items, ...rest } });
 }
 
 export const sumValue = (items: GtmItem[]) => items.reduce((sum, i) => sum + i.price * (i.quantity ?? 1), 0);
