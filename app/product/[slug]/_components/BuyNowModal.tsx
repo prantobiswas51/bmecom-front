@@ -4,6 +4,7 @@ import { useActionState, useEffect, useMemo, useRef } from "react";
 import { LineThumb } from "../../../cart/_components/LineThumb";
 import { placeOrderAction, type CheckoutState } from "../../../cart/actions";
 import { Alert } from "../../../components/ui/Alert";
+import { OrderError } from "../../../components/OrderError";
 import { Button } from "../../../components/ui/Button";
 import { Field } from "../../../components/ui/Field";
 import { Price } from "../../../components/Price";
@@ -63,7 +64,7 @@ export function BuyNowModal({ item, variantLabel, defaults, onClose }: { item: C
         )}
         {quote.status === "error" && <Alert tone="error">Could not load this item right now. Please try again.</Alert>}
         {quote.status === "ready" && !line && <Alert tone="error">This item is no longer available.</Alert>}
-        {state.error && <Alert tone="error">{state.error}</Alert>}
+        {state.error && <OrderError message={state.error} />}
 
         <Field label="Full name *" name="name" autoComplete="name" required maxLength={100} defaultValue={v.name} />
         <Field label="Mobile *" name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="01712345678" defaultValue={v.phone} />

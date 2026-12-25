@@ -58,6 +58,8 @@ export function SignupForm() {
   return (
     <form action={action} className="space-y-5">
       {state.error && <Alert tone="error">{state.error}</Alert>}
+      {/* Kept off screen: only bots fill this in, and the backend refuses them. */}
+      <input type="text" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px" />
       <Field
         label="Full name"
         name="name"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useMemo, useState } from "react";
 import { Alert } from "../../components/ui/Alert";
+import { OrderError } from "../../components/OrderError";
 import { Button } from "../../components/ui/Button";
 import { Field } from "../../components/ui/Field";
 import { LineThumb } from "../../cart/_components/LineThumb";
@@ -94,7 +95,7 @@ export function CheckoutView({ addresses = [], accountName }: { addresses?: Addr
       <input type="hidden" name="from" value={buyNow ? "buy-now" : "cart"} />
 
       <div className="space-y-6">
-        {state.error && <Alert tone="error">{state.error}</Alert>}
+        {state.error && <OrderError message={state.error} />}
         {lines.length < items.length && (
           <Alert tone="info">Some items in your cart are no longer available and were left out of this order.</Alert>
         )}

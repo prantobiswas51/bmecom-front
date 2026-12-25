@@ -13,8 +13,8 @@ async function Shell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto max-w-lg rounded-[var(--radius-card)] border border-line bg-white p-6 text-center sm:p-8">
         <h1 className="text-xl font-bold text-brand">Verify your email to continue</h1>
         <p className="mt-3 text-sm text-muted">
-          We sent a link to <strong className="text-ink">{user.email}</strong>. Open it to unlock your account. Until
-          then, orders you place are treated as guest orders, and whoever verifies an email first keeps it.
+          We sent a link to <strong className="text-ink">{user.email}</strong>. Open it to unlock your account. You can
+          order once it is verified, and whoever verifies an email first keeps it.
         </p>
         <div className="mt-5 flex flex-col items-center gap-3">
           <ResendVerification />

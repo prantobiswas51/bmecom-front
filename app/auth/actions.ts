@@ -44,7 +44,7 @@ export async function signupAction(_prev: FormState, data: FormData): Promise<Fo
     return { error: "The two passwords do not match.", values };
   }
   const res = await api<ApiSession>("/auth/signup", {
-    body: { email, password, ...(name && { name }) },
+    body: { email, password, ...(name && { name }), website_url: text(data, "website_url") },
   });
   if (!res.ok) return { error: res.message, values };
 
