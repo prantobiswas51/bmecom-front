@@ -1,5 +1,6 @@
 "use server";
 
+import { safeNext } from "../lib/safe-next";
 import { redirect } from "next/navigation";
 import { api, type ApiSession } from "../lib/api";
 import {
@@ -19,9 +20,6 @@ export type FormState = {
 const text = (data: FormData, key: string) => String(data.get(key) ?? "");
 
 /** Only allow redirects to paths on this site. */
-function safeNext(value: string, fallback = "/account") {
-  return value.startsWith("/") && !value.startsWith("//") ? value : fallback;
-}
 
 export async function loginAction(_prev: FormState, data: FormData): Promise<FormState> {
   const email = text(data, "email").trim();

@@ -1,3 +1,4 @@
+import { safeNext } from "../../../lib/safe-next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
 
   await setSession(res.data);
   // Only paths on this site.
-  redirect(saved.next.startsWith("/") && !saved.next.startsWith("//") && !saved.next.startsWith("/\\") ? saved.next : "/account");
+  redirect(safeNext(saved.next));
 }
 
 function readState(value?: string): { state: string; next: string } | null {
