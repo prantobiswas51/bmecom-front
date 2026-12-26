@@ -77,11 +77,11 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         <Link href="/shop" className="hover:text-brand">
           Shop
         </Link>
-        {product.category && (
+        {product.categories[0] && (
           <>
             <span aria-hidden="true">/</span>
-            <Link href={`/shop?category=${product.category.slug}`} className="hover:text-brand">
-              {product.category.name}
+            <Link href={`/shop?category=${product.categories[0].slug}`} className="hover:text-brand">
+              {product.categories[0].name}
             </Link>
           </>
         )}
@@ -114,9 +114,9 @@ async function Product({ params, searchParams }: { params: Params; searchParams:
         {reviews && <Reviews slug={product.slug} data={reviews} searchPath={`/product/${product.slug}?reviews=`} />}
       </div>
 
-      {product.category && (
+      {product.categories.length > 0 && (
         <Suspense fallback={null}>
-          <Related categorySlug={product.category.slug} exceptId={product.id} />
+          <Related categorySlug={product.categories.map((c) => c.slug).join(",")} exceptId={product.id} />
         </Suspense>
       )}
     </>

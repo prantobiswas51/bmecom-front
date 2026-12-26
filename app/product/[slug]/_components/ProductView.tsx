@@ -42,7 +42,7 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
     price,
     ...(quantity && { quantity }),
     ...(p.brand && { item_brand: p.brand.name }),
-    ...(p.category && { item_category: p.category.name }),
+    ...(p.categories[0] && { item_category: p.categories[0].name }),
     ...(variant && { item_variant: Object.values(variant.attributes).join(" / ") }),
   });
 
@@ -89,7 +89,7 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-      {!p.upcoming && <TrackEcommerce event="view_item" items={[{ item_id: p.id, item_name: p.name, price: p.priceFrom, ...(p.brand && { item_brand: p.brand.name }), ...(p.category && { item_category: p.category.name }) }]} />}
+      {!p.upcoming && <TrackEcommerce event="view_item" items={[{ item_id: p.id, item_name: p.name, price: p.priceFrom, ...(p.brand && { item_brand: p.brand.name }), ...(p.categories[0] && { item_category: p.categories[0].name }) }]} />}
       <div className="flex w-full max-w-[500px] flex-col gap-3 lg:max-w-[642px] lg:flex-row">
         {gallery.length > 1 && (
           // Desktop: three thumbnails stacked beside the photo, matching its height, with arrows to scroll for more.
@@ -141,13 +141,14 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
       </div>
 
       <div>
-        {p.category && (
-          <Link
-            href={`/shop?category=${p.category.slug}`}
-            className="text-xs font-bold uppercase tracking-[0.08em] text-faint hover:text-accent-dark"
-          >
-            {p.category.name}
-          </Link>
+        {p.categories.length > 0 && (
+          <div className="flex flex-wrap gap-x-3 text-xs font-bold uppercase tracking-[0.08em] text-faint">
+            {p.categories.map((c) => (
+              <Link key={c.slug} href={`/shop?category=${c.slug}`} className="hover:text-accent-dark">
+                {c.name}
+              </Link>
+            ))}
+          </div>
         )}
         <h1 className="mt-1 text-[1.5rem] font-bold leading-tight text-brand sm:text-[2rem]">{p.name}</h1>
         <div className="mt-2 trace" />
@@ -288,13 +289,15 @@ export function ProductView({ product: p, initialVariant, rating, defaults }: { 
               </dd>
             </>
           )}
-          {p.category && (
+          {p.categories.length > 0 && (
             <>
-              <dt className="text-faint">Category</dt>
-              <dd>
-                <Link href={`/shop?category=${p.category.slug}`} className={chip}>
-                  {p.category.name}
-                </Link>
+              <dt className="text-faint">{p.categories.length > 1 ? "Categories" : "Category"}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {p.categories.map((c) => (
+                  <Link key={c.slug} href={`/shop?category=${c.slug}`} className={chip}>
+                    {c.name}
+                  </Link>
+                ))}
               </dd>
             </>
           )}

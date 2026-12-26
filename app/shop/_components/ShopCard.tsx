@@ -10,7 +10,7 @@ export const cardItem = (p: CatalogCard, index?: number): GtmItem => ({
   item_name: p.name,
   price: p.priceFrom,
   ...(p.brand && { item_brand: p.brand.name }),
-  ...(p.category && { item_category: p.category.name }),
+  ...(p.categories[0] && { item_category: p.categories[0].name }),
   ...(index !== undefined && { index }),
 });
 
@@ -53,8 +53,8 @@ export function ShopCard({ p, list = "Shop", index, actions }: { p: CatalogCard;
           )}
         </div>
         <div className="mt-3">
-          {p.category && (
-            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-faint">{p.category.name}</p>
+          {p.categories.length > 0 && (
+            <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-faint">{p.categories.map((c) => c.name).join(" · ")}</p>
           )}
           <h3 className="mt-0.5 line-clamp-2 text-sm font-semibold text-ink group-hover:text-accent-dark">{p.name}</h3>
           {/* Brand on the left, price on the right, to save a row. */}

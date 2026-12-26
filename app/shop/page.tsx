@@ -76,16 +76,6 @@ function FilterList({
   if (options.length === 0) return null;
   const toggled = (slug: string) => hrefFor(active.includes(slug) ? active.filter((s) => s !== slug) : [...active, slug]);
 
-  // Sub categories sit under their parent, and only show once that parent (or one of them) is selected.
-  const childrenOf = (slug: string) => options.filter((o) => o.parentSlug === slug);
-  const rows = options
-    .filter((o) => !o.parentSlug)
-    .flatMap((o) => {
-      const kids = childrenOf(o.slug);
-      const open = active.includes(o.slug) || kids.some((k) => active.includes(k.slug));
-      return [{ option: o, indent: false }, ...(open ? kids.map((k) => ({ option: k, indent: true })) : [])];
-    });
-
   return (
     <div>
       <h2 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.06em] text-ink">
@@ -96,8 +86,8 @@ function FilterList({
         <li>
           <Row href={hrefFor([])} on={active.length === 0} label="All" />
         </li>
-        {rows.map(({ option: o, indent }) => (
-          <li key={o.slug} className={indent ? "ml-6" : undefined}>
+        {options.map((o) => (
+          <li key={o.slug}>
             <Row href={toggled(o.slug)} on={active.includes(o.slug)} label={o.name} count={o.count} />
           </li>
         ))}

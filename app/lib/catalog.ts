@@ -10,7 +10,7 @@ export type CatalogCard = {
   image: string | null;
   imageAlt: string | null;
   brand: { name: string; slug: string } | null;
-  category: { name: string; slug: string } | null;
+  categories: { name: string; slug: string }[];
   /** Has variants, so the price is a "from" price. */
   grouped: boolean;
   /** Shown but not orderable yet. */
@@ -31,8 +31,7 @@ export type CatalogPage = {
   pages: number;
 };
 
-/** parentSlug is set on sub categories; a category's count includes its sub categories' products. */
-export type FilterOption = { name: string; slug: string; count: number; parentSlug?: string | null };
+export type FilterOption = { name: string; slug: string; count: number };
 /** maxPrice is the dearest "from" price in the shop, the top end of the price slider. */
 export type CatalogFilters = { categories: FilterOption[]; brands: FilterOption[]; maxPrice: number };
 
@@ -94,7 +93,7 @@ export type ProductDetail = {
   /** Units left when only a few remain (single products only; variants carry their own), otherwise null. */
   left: number | null;
   brand: Ref | null;
-  category: Ref | null;
+  categories: Ref[];
   axes: { name: string; values: string[] }[];
   variants: {
     id: string;
